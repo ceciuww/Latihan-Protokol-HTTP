@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Ons O",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": -33.56, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 9.9, "left": 196.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 229.1, "left": 86.2, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -44.8,
+      "left": -325.6,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "green", [ "h-19.05", "v-38.4", "h144", "v163.2" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v19.2", "h-211.1", "v-19.2" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h-19.05", "v76.8", "h163.2", "v-48", "h201.6" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h9.6", "v-28.8", "h-220.8", "v38.4", "h-86.4" ] ],
+    [
+      "esp:34",
+      "ldr1:AO",
+      "green",
+      [ "h-38.25", "v-105.6", "h105.6", "v-19.2", "h268.8", "v57.6" ]
+    ],
+    [ "esp:GND.2", "ldr1:GND", "black", [ "v0", "h201.6", "v-9.6", "h19.2", "v-48" ] ],
+    [ "pot1:GND", "esp:GND.3", "black", [ "v19.2", "h-96", "v-201.6" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v38.4", "h-279.2", "v-278.4" ] ],
+    [ "esp:35", "pot1:SIG", "green", [ "h-28.65", "v220.8", "h249.6" ] ]
+  ],
+  "dependencies": {}
+}
